@@ -1,0 +1,233 @@
+.layout {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+}
+
+.layout__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0f0f1a;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.layout__logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #eee;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  max-width: 100%;
+  flex: 0 1 auto;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.layout__logo:hover {
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .layout__logo {
+    font-size: 1.1rem;
+    max-width: 16ch;
+  }
+}
+
+.layout__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.layout__link {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.layout__link:hover {
+  color: #eee;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.layout__link--active {
+  color: #e94560;
+  font-weight: 600;
+  background: rgba(233, 69, 96, 0.15);
+}
+
+.layout__user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.layout__name {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.layout__logout {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: #eee;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.layout__logout:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Hamburguesa: oculto en desktop */
+.layout__menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #eee;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.layout__menu-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.layout__menu-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.layout__menu-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 98;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.layout__menu-overlay--open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.layout__menu {
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(280px, 85vw);
+  height: 100vh;
+  padding: 4.5rem 1rem 1.5rem;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 99;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.3);
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  overflow-y: auto;
+}
+
+.layout__menu--open {
+  transform: translateX(0);
+}
+
+.layout__menu-link {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.layout__menu-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.layout__menu-link--active {
+  color: #e94560;
+  font-weight: 600;
+  background: rgba(233, 69, 96, 0.15);
+}
+
+.layout__menu-name {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.layout__menu-logout {
+  margin-top: 0.5rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.1);
+  color: #eee;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.layout__menu-logout:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Pantallas medianas/pequeñas: menú hamburguesa (se activa antes) */
+@media (max-width: 1027px) {
+  .layout__nav,
+  .layout__user {
+    display: none;
+  }
+
+  .layout__menu-btn {
+    display: flex;
+    margin-left: auto;
+  }
+
+  .layout__menu-overlay,
+  .layout__menu {
+    display: flex;
+  }
+
+  /* Cuando el menú está abierto, ocultar el buscador para que no se superponga */
+  .layout--menu-open .search-bar-wrapper {
+    display: none;
+  }
+}
+
+.layout__main {
+  padding: 0 1.5rem 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
+}

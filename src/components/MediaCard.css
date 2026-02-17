@@ -1,0 +1,136 @@
+.media-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.2s;
+  max-width: 180px;
+}
+
+.media-card:hover {
+  transform: scale(1.03);
+}
+
+.media-card__poster-wrap {
+  position: relative;
+  aspect-ratio: 2/3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #2a2a3e;
+}
+
+.media-card__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.media-card__poster--placeholder {
+  background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 100%);
+}
+
+.media-card__badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #e94560;
+}
+
+.media-card__rating {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fca311; /* Color tipo oro/estrella */
+}
+
+.media-card__info {
+  padding: 0.6rem 0.25rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.media-card__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #eee;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.media-card__year {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Skeleton / loading state */
+.media-card--skeleton {
+  cursor: default;
+  pointer-events: none;
+}
+
+.media-card--skeleton:hover {
+  transform: none;
+}
+
+.media-card__poster--skeleton {
+  background: linear-gradient(
+    90deg,
+    #2a2a3e 0%,
+    #3a3a4e 50%,
+    #2a2a3e 100%
+  );
+  background-size: 200% 100%;
+  animation: media-card-shimmer 1.2s ease-in-out infinite;
+}
+
+.media-card__title--skeleton,
+.media-card__year--skeleton {
+  display: block;
+  height: 0.95rem;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    #2a2a3e 0%,
+    #3a3a4e 50%,
+    #2a2a3e 100%
+  );
+  background-size: 200% 100%;
+  animation: media-card-shimmer 1.2s ease-in-out infinite;
+}
+
+.media-card__title--skeleton {
+  width: 85%;
+  margin-bottom: 0.35rem;
+}
+
+.media-card__year--skeleton {
+  width: 40%;
+  height: 0.8rem;
+  animation-delay: 0.1s;
+}
+
+@keyframes media-card-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

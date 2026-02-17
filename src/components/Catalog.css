@@ -1,0 +1,94 @@
+.catalog {
+  padding-bottom: 2rem;
+}
+
+.catalog__loading {
+  padding: 4rem 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+}
+
+.catalog__sections {
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.catalog__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.catalog__section-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #eee;
+  margin: 0;
+}
+
+.catalog__section-title--link {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #eee;
+  text-decoration: none;
+  margin: 0;
+  transition: color 0.2s;
+}
+
+.catalog__section-title--link:hover {
+  color: #e94560;
+}
+
+/* Una sola fila horizontal con scroll: caben las que quepan, el resto se desplaza */
+.catalog__row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0 0.75rem;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.catalog__row::-webkit-scrollbar {
+  height: 6px;
+}
+
+.catalog__row::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 3px;
+}
+
+.catalog__row::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+.catalog__row::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Las cards en la fila no se encogen; ancho fijo para que la fila sea estable */
+.catalog__row .media-card {
+  flex: 0 0 auto;
+  min-width: 120px;
+  max-width: 160px;
+}
+
+@media (min-width: 480px) {
+  .catalog__row .media-card {
+    min-width: 140px;
+    max-width: 180px;
+  }
+}
+
+@media (min-width: 768px) {
+  .catalog__row .media-card {
+    min-width: 150px;
+    max-width: 180px;
+  }
+}
