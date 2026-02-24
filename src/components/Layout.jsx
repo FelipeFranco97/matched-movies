@@ -44,6 +44,9 @@ export default function Layout({ user, onLogout }) {
           <NavLink to="/coincidencia" className={({ isActive }) => (isActive ? "layout__link layout__link--active" : "layout__link")} onClick={closeMenu}>
             Coincidencia
           </NavLink>
+          <NavLink to="/recomendaciones" className={({ isActive }) => (isActive ? "layout__link layout__link--active" : "layout__link")} onClick={closeMenu}>
+            Recomendaciones
+          </NavLink>
         </nav>
         <SearchBar />
         <div className="layout__user">
@@ -73,6 +76,9 @@ export default function Layout({ user, onLogout }) {
         </NavLink>
         <NavLink to="/coincidencia" className={({ isActive }) => (isActive ? "layout__menu-link layout__menu-link--active" : "layout__menu-link")} onClick={closeMenu}>
           Coincidencia
+        </NavLink>
+        <NavLink to="/recomendaciones" className={({ isActive }) => (isActive ? "layout__menu-link layout__menu-link--active" : "layout__menu-link")} onClick={closeMenu}>
+          Recomendaciones
         </NavLink>
         <span className="layout__menu-name">Hola, {displayName}</span>
         <button type="button" className="layout__menu-logout" onClick={() => { closeMenu(); onLogout(); }}>

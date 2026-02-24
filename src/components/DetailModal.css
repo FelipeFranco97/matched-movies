@@ -148,6 +148,9 @@
 .detail-modal__actions {
   margin-top: auto;
   padding-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .detail-modal__btn {
@@ -178,6 +181,54 @@
 
 .detail-modal__btn--secondary:hover {
   background: rgba(255, 255, 255, 0.2);
+}
+
+.detail-modal__btn--watched {
+  background: rgba(46, 204, 113, 0.2);
+  color: #2ecc71;
+  border: 1px solid rgba(46, 204, 113, 0.4);
+}
+
+.detail-modal__btn--watched:hover {
+  background: rgba(46, 204, 113, 0.3);
+}
+
+.detail-modal__btn--unwatched {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.detail-modal__btn--unwatched:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #eee;
+}
+
+.detail-modal__btn--recommend {
+  background: rgba(155, 89, 182, 0.2);
+  color: #bb8fce;
+  border: 1px solid rgba(155, 89, 182, 0.4);
+}
+
+.detail-modal__btn--recommend:hover {
+  background: rgba(155, 89, 182, 0.35);
+  color: #d2b4de;
+}
+
+.detail-modal__btn--recommended {
+  background: rgba(155, 89, 182, 0.15);
+  color: #bb8fce;
+  border: 1px solid rgba(155, 89, 182, 0.3);
+}
+
+.detail-modal__btn--recommended:hover {
+  background: rgba(233, 69, 96, 0.2);
+  color: #e94560;
+  border-color: rgba(233, 69, 96, 0.4);
+}
+
+.detail-modal__watched-badge {
+  color: #2ecc71;
+  font-weight: 600;
 }
 
 .detail-modal--loading {

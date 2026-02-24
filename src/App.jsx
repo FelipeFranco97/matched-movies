@@ -8,6 +8,7 @@ import GeneroPage from "./pages/GeneroPage";
 import MiListaPage from "./pages/MiListaPage";
 import CoincidenciaPage from "./pages/CoincidenciaPage";
 import BuscarPage from "./pages/BuscarPage";
+import RecomendacionesPage from "./pages/RecomendacionesPage";
 
 const STORAGE_USER = "matched-movies-user";
 
@@ -50,6 +51,7 @@ function App() {
           <Route path="/genero/:genreSlug" element={<GeneroPage user={user} />} />
           <Route path="/mi-lista" element={<MiListaPage user={user} />} />
           <Route path="/coincidencia" element={<CoincidenciaPage user={user} />} />
+          <Route path="/recomendaciones" element={<RecomendacionesPage user={user} />} />
           <Route path="/buscar" element={<BuscarPage user={user} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

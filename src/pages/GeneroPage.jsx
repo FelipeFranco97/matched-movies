@@ -5,7 +5,11 @@ import MediaCard from "../components/MediaCard";
 import DetailModal from "../components/DetailModal";
 import Pagination from "../components/Pagination";
 import useUserList from "../hooks/useUserList";
+import { useWatched, useRecommendations } from "../hooks/useSocial";
 import "./GeneroPage.css";
+
+const getOtherUser = (user) => (user === "pau" ? "pipe" : "pau");
+const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export default function GeneroPage({ user }) {
   const { genreSlug } = useParams();
@@ -24,6 +28,9 @@ export default function GeneroPage({ user }) {
 
   const genre = getGenreBySlug(genreSlug);
   const { addItem, removeItem, isInList } = useUserList(user);
+  const { markWatched, unmarkWatched, isWatched } = useWatched(user);
+  const otherUser = getOtherUser(user);
+  const { sendRecommendation, removeRecommendation, isRecommended } = useRecommendations(user);
 
   const combined = [...movies, ...tv].sort((a, b) => {
     if (sortBy === "vote_average.desc") return b.vote_average - a.vote_average;
@@ -175,6 +182,13 @@ export default function GeneroPage({ user }) {
           onAddToList={addItem}
           onRemoveFromList={removeItem}
           isInList={detail ? isInList(detail.id, detail.media_type) : false}
+          isWatched={detail ? isWatched(detail.id, detail.media_type) : false}
+          onMarkWatched={markWatched}
+          onUnmarkWatched={unmarkWatched}
+          onRecommend={(item) => sendRecommendation(otherUser, item)}
+          onRemoveRecommend={(item) => removeRecommendation(otherUser, item.id, item.media_type)}
+          isRecommended={detail ? isRecommended(detail.id, detail.media_type) : false}
+          otherUserName={capitalize(otherUser)}
         />
       )}
     </div>

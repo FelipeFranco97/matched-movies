@@ -1,0 +1,130 @@
+.recomendaciones {
+  padding: 1.5rem 0;
+}
+
+.recomendaciones__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #eee;
+  margin: 0 0 0.25rem;
+}
+
+.recomendaciones__subtitle {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0 0 1.5rem;
+}
+
+.recomendaciones__loading,
+.recomendaciones__empty {
+  padding: 3rem 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+}
+
+.recomendaciones__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.recomendaciones__card {
+  display: flex;
+  align-items: stretch;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: background 0.2s;
+}
+
+.recomendaciones__card:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.recomendaciones__card-main {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  padding: 0.75rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+
+.recomendaciones__poster-wrap {
+  width: 60px;
+  min-width: 60px;
+  aspect-ratio: 2/3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #2a2a3e;
+}
+
+.recomendaciones__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.recomendaciones__poster--placeholder {
+  background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 100%);
+}
+
+.recomendaciones__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.recomendaciones__from {
+  font-size: 0.8rem;
+  color: #bb8fce;
+  font-weight: 600;
+}
+
+.recomendaciones__item-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #eee;
+  line-height: 1.3;
+}
+
+.recomendaciones__meta {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.recomendaciones__dismiss {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.recomendaciones__dismiss:hover {
+  color: #e94560;
+}
+
+@media (max-width: 480px) {
+  .recomendaciones__poster-wrap {
+    width: 50px;
+    min-width: 50px;
+  }
+  .recomendaciones__card-main {
+    gap: 0.75rem;
+    padding: 0.5rem;
+  }
+}

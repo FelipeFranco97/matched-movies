@@ -204,7 +204,7 @@
 }
 
 /* Pantallas medianas/pequeñas: menú hamburguesa (se activa antes) */
-@media (max-width: 1027px) {
+@media (max-width: 1218px) {
   .layout__nav,
   .layout__user {
     display: none;

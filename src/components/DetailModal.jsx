@@ -11,7 +11,24 @@ function CloseIcon() {
   );
 }
 
-export default function DetailModal({ detail, loading, onClose, onAddToList, onRemoveFromList, isInList }) {
+export default function DetailModal({
+  detail,
+  loading,
+  onClose,
+  onAddToList,
+  onRemoveFromList,
+  isInList,
+  readOnly = false,
+  // Watched
+  isWatched: watchedStatus = false,
+  onMarkWatched,
+  onUnmarkWatched,
+  // Recommendations
+  onRecommend,
+  onRemoveRecommend,
+  isRecommended: recommendedStatus = false,
+  otherUserName,
+}) {
   useEffect(() => {
     const handleEscape = (e) => {
       if (e.key === "Escape") onClose();
@@ -74,6 +91,9 @@ export default function DetailModal({ detail, loading, onClose, onAddToList, onR
               <span className="detail-modal__type">
                 {detail.media_type === "tv" ? "Serie" : "Película"}
               </span>
+              {watchedStatus && (
+                <span className="detail-modal__watched-badge">✓ Ya vista</span>
+              )}
             </div>
 
             {overview && (
@@ -91,24 +111,65 @@ export default function DetailModal({ detail, loading, onClose, onAddToList, onR
             )}
 
             <div className="detail-modal__actions">
-              {isInList ? (
+              {/* Lista: Añadir / Quitar */}
+              {!readOnly && (
+                <>
+                  {isInList ? (
+                    <button
+                      type="button"
+                      className="detail-modal__btn detail-modal__btn--secondary"
+                      onClick={() => onRemoveFromList(detail.id, detail.media_type)}
+                    >
+                      Quitar de mi lista
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="detail-modal__btn detail-modal__btn--primary"
+                      onClick={() => {
+                        onAddToList(detail);
+                        onClose();
+                      }}
+                    >
+                      Añadir a mi lista
+                    </button>
+                  )}
+                </>
+              )}
+
+              {/* Ya vista toggle */}
+              {!readOnly && onMarkWatched && onUnmarkWatched && (
                 <button
                   type="button"
-                  className="detail-modal__btn detail-modal__btn--secondary"
-                  onClick={() => onRemoveFromList(detail.id, detail.media_type)}
-                >
-                  Quitar de mi lista
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="detail-modal__btn detail-modal__btn--primary"
+                  className={`detail-modal__btn ${watchedStatus ? "detail-modal__btn--watched" : "detail-modal__btn--unwatched"}`}
                   onClick={() => {
-                    onAddToList(detail);
-                    onClose();
+                    if (watchedStatus) {
+                      onUnmarkWatched(detail.id, detail.media_type);
+                    } else {
+                      onMarkWatched(detail);
+                    }
                   }}
                 >
-                  Añadir a mi lista
+                  {watchedStatus ? "✓ Ya vista" : "👁 Marcar como vista"}
+                </button>
+              )}
+
+              {/* Recomendar toggle */}
+              {!readOnly && onRecommend && onRemoveRecommend && otherUserName && (
+                <button
+                  type="button"
+                  className={`detail-modal__btn ${recommendedStatus ? "detail-modal__btn--recommended" : "detail-modal__btn--recommend"}`}
+                  onClick={() => {
+                    if (recommendedStatus) {
+                      onRemoveRecommend(detail);
+                    } else {
+                      onRecommend(detail);
+                    }
+                  }}
+                >
+                  {recommendedStatus
+                    ? `✓ Ya recomendaste a ${otherUserName}`
+                    : `💌 Recomendar a ${otherUserName}`}
                 </button>
               )}
             </div>

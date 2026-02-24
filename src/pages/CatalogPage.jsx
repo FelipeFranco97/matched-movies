@@ -12,7 +12,11 @@ import {
 import MediaCard from "../components/MediaCard";
 import DetailModal from "../components/DetailModal";
 import useUserList from "../hooks/useUserList";
+import { useWatched, useRecommendations } from "../hooks/useSocial";
 import "../components/Catalog.css";
+
+const getOtherUser = (user) => (user === "pau" ? "pipe" : "pau");
+const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const SPECIAL_CATEGORIES = [
   { id: "trending", label: "En tendencia", slug: null, fetch: () => getTrending("week") },
@@ -39,6 +43,9 @@ export default function CatalogPage({ user }) {
   const [detailLoading, setDetailLoading] = useState(false);
 
   const { addItem, removeItem, isInList } = useUserList(user);
+  const { markWatched, unmarkWatched, isWatched } = useWatched(user);
+  const otherUser = getOtherUser(user);
+  const { sendRecommendation, removeRecommendation, isRecommended } = useRecommendations(user);
 
   useEffect(() => {
     let cancelled = false;
@@ -117,6 +124,13 @@ export default function CatalogPage({ user }) {
           onAddToList={addItem}
           onRemoveFromList={removeItem}
           isInList={detail ? isInList(detail.id, detail.media_type) : false}
+          isWatched={detail ? isWatched(detail.id, detail.media_type) : false}
+          onMarkWatched={markWatched}
+          onUnmarkWatched={unmarkWatched}
+          onRecommend={(item) => sendRecommendation(otherUser, item)}
+          onRemoveRecommend={(item) => removeRecommendation(otherUser, item.id, item.media_type)}
+          isRecommended={detail ? isRecommended(detail.id, detail.media_type) : false}
+          otherUserName={capitalize(otherUser)}
         />
       )}
     </div>
